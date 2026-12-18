@@ -1,0 +1,45 @@
+config_version=5
+
+[application]
+config/features=PackedStringArray("4.0")
+config/name="LAST ISLAND"
+run/main_scene="res://scenes/Main.tscn"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/handheld/orientation=1
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+
+[autoload]
+DayNight="*res://scripts/day_night.gd"
+Crafting="*res://scripts/crafting.gd"
+Inventory="*res://scripts/inventory.gd"
+NetworkManager="*res://scripts/network.gd"
+Building="*res://scripts/building.gd"
+Survival="*res://scripts/survival.gd"
+SaveSystem="*res://scripts/save_system.gd"
+
+PlayerIdentity="*res://scripts/player_identity.gd"
+
+[input]
+move_forward={
+"deadzone": 0.2,
+"events": []
+}
+move_backward={
+"deadzone": 0.2,
+"events": []
+}
+move_left={
+"deadzone": 0.2,
+"events": []
+}
+move_right={
+"deadzone": 0.2,
+"events": []
+}
