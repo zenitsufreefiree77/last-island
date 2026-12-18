@@ -40,7 +40,7 @@ jobs:
           mkdir -p template_tmp
           unzip -q Godot_v4.6-stable_export_templates.tpz -d template_tmp
           cp -a template_tmp/templates/. "$HOME/.local/share/godot/export_templates/4.6.stable/"
-          cp template_tmp/version.txt "$HOME/.local/share/godot/export_templates/4.6.stable/version.txt"
+          test -f "$HOME/.local/share/godot/export_templates/4.6.stable/version.txt" || find template_tmp -name version.txt -exec cp {} "$HOME/.local/share/godot/export_templates/4.6.stable/version.txt" \;
 
       - name: Import project
         env:
