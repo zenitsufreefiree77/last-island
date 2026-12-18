@@ -55,7 +55,7 @@ jobs:
           ANDROID_HOME: /usr/local/lib/android/sdk
           ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
-          godot/Godot_v4.6-stable_linux.x86_64 --headless --path . --export-debug "Android" export/LAST_ISLAND.apk
+          godot/Godot_v4.6-stable_linux.x86_64 --headless --verbose --path . --export-debug "Android" export/LAST_ISLAND.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
