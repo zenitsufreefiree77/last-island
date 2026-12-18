@@ -1,0 +1,58 @@
+name: LAST ISLAND Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Download Godot
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.6-stable/Godot_v4.6-stable_linux.x86_64.zip
+          unzip -q Godot_v4.6-stable_linux.x86_64.zip -d godot
+          chmod +x godot/Godot_v4.6-stable_linux.x86_64
+
+      - name: Install export templates
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.6-stable/Godot_v4.6-stable_export_templates.tpz
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.6.stable"
+          mkdir -p template_tmp
+          unzip -q Godot_v4.6-stable_export_templates.tpz -d template_tmp
+          cp -a template_tmp/templates/. "$HOME/.local/share/godot/export_templates/4.6.stable/"
+          cp template_tmp/version.txt "$HOME/.local/share/godot/export_templates/4.6.stable/version.txt"
+
+      - name: Import project
+        run: |
+          export ANDROID_HOME="$ANDROID_HOME"
+          export JAVA_HOME="$JAVA_HOME"
+          godot/Godot_v4.6-stable_linux.x86_64 --headless --editor --path . --quit
+
+      - name: Build APK
+        run: |
+          godot/Godot_v4.6-stable_linux.x86_64 --headless --path . --export-debug "Android" export/LAST_ISLAND.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LAST-ISLAND-APK
+          path: export/LAST_ISLAND.apk
+          if-no-files-found: error
